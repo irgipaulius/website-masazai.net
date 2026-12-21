@@ -107,9 +107,9 @@ export default function Hero() {
         style={{ backgroundImage: `url(${process.env.PUBLIC_URL}/images/background.jpg)` }}
       ></div>
       <div className={hero_container}>
-        <p className={`${hero_title} hero_title animate__animated animate__fadeInDown`}>
+        <h1 className={`${hero_title} hero_title animate__animated animate__fadeInDown`}>
           <span className={hero_motion}>MASAŽAS</span>
-        </p>
+        </h1>
         <p className={`${hero_subtitle} hero_subtitle animate__animated animate__fadeInDown`}>
           <span className={`${hero_motion} ${hero_motion_s2}`}>PAS JELENĄ</span>
         </p>

@@ -186,3 +186,8 @@ Default: 4px
 - Spacing system (px)
 2 / 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 80 / 96 / 128
 */
+
+/* Mobile readability: components set html to 50% (8px) at <=27em, which made body text ~12-14px. */
+@media (max-width: 27em) {
+  html:root { font-size: 56.25%; }
+}

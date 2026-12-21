@@ -209,3 +209,93 @@
     font-size: 1.5rem;
   }
 }
+
+/* Section header rows in the price table */
+.pricing_table td.group_cell {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(15, 17, 21, 0.86);
+  padding-top: 1.4rem;
+  padding-bottom: 1.4rem;
+}
+
+/* Clickable service rows (open the service modal) */
+.service_row {
+  cursor: pointer;
+}
+.service_btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline dotted rgba(204, 71, 164, 0.45);
+  text-underline-offset: 0.35em;
+}
+.service_btn::after {
+  content: " ›";
+  color: rgba(204, 71, 164, 0.7);
+}
+.service_row:hover .service_btn,
+.service_btn:focus-visible {
+  color: var(--hover);
+  text-decoration-color: var(--hover);
+}
+.service_btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: 4px;
+}
+
+/* ── Compact, readable price table (overrides above) ───────────── */
+.pricing { padding: 3.2rem 0; }
+.pricing_title { font-size: 4rem; margin-bottom: 1.6rem; }
+.pricing_table { max-width: 72rem; padding: 1.2rem 1.6rem; }
+.pricing_table table { font-size: 1.8rem; line-height: 1.3; }
+.pricing_table th { font-size: 1.8rem; padding: 0.7rem 1.2rem; }
+.pricing_table td { font-size: 1.8rem; padding: 0.55rem 1.2rem; color: #1a1c22; }
+.pricing_table td:nth-child(2),
+.pricing_table td:nth-child(3),
+.pricing_table th:nth-child(2),
+.pricing_table th:nth-child(3) { width: 1%; white-space: nowrap; text-align: right; }
+.pricing_table td:nth-child(2),
+.pricing_table td:nth-child(3) { font-size: 1.8rem; font-weight: 700; color: #a8337f; }
+.pricing_table td.group_cell {
+  font-size: 1.6rem; font-weight: 700; letter-spacing: 0.03em;
+  color: #1a1c22; background: rgba(255, 122, 215, 0.16);
+  padding: 0.5rem 1.2rem; text-align: left; white-space: normal; width: auto;
+}
+.service_btn::after { content: none; }
+.service_btn { text-decoration: underline dotted rgba(168, 51, 127, 0.5); text-underline-offset: 0.25em; min-height: 2.4rem; }
+
+@media (max-width: 48em) {
+  .pricing { padding: 2.4rem 0; }
+  .pricing_container { padding: 0 1.2rem; }
+  .pricing_title { font-size: 3.2rem; margin-bottom: 1.2rem; }
+  .pricing_table { padding: 0.8rem; }
+  .pricing_table th { font-size: 1.7rem; padding: 0.6rem 0.8rem; }
+  .pricing_table td { padding: 0.7rem 0.8rem; }
+  .pricing_table table, .pricing_table td,
+  .pricing_table td:nth-child(2), .pricing_table td:nth-child(3) { font-size: 1.7rem; }
+  .pricing_table td.group_cell { font-size: 1.5rem; }
+}
+@media (max-width: 27em) {
+  /* html font-size is 50% (1rem = 8px) at this width, so 2.1rem ~ 17px */
+  .pricing_table th { font-size: 2.1rem; padding: 0.9rem 0.8rem; }
+  .pricing_table table, .pricing_table td,
+  .pricing_table td:nth-child(2), .pricing_table td:nth-child(3) { font-size: 2.1rem; padding: 0.9rem 0.8rem; }
+  .pricing_table td.group_cell { font-size: 1.9rem; padding: 0.7rem 0.8rem; }
+  .service_btn { min-height: 3rem; }
+}
+
+/* desktop: tighter rows so all 15 fit at 1366x768 */
+@media (min-width: 48.01em) {
+  .pricing_table table { line-height: 1.25; }
+  .pricing_table th { padding: 0.5rem 1.2rem; }
+  .pricing_table td { padding: 0.35rem 1.2rem; }
+  .pricing_table td.group_cell { padding: 0.3rem 1.2rem; }
+}

@@ -145,3 +145,12 @@
     font-size: 1.8rem;
   }
 }
+
+@media (max-width: 27em) {
+  .contacts_subtitle, .email, .email_link { font-size: 1.8rem; }
+}
+
+@media (max-width: 27em) {
+  .email { flex-direction: column; align-items: center; gap: 0.4rem; }
+  .email_link, .email_link:link, .email_link:visited { font-size: 1.8rem; }
+}

@@ -4,7 +4,6 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 import { AboutPanelContents } from "../panel/AboutPanel";
-import { PricingPanelContents } from "../panel/PricingPanel";
 import { ErrorPanelContents } from "../panel/ErrorPanel";
 
 import "react-responsive-modal/styles.css";
@@ -12,15 +11,13 @@ import styles from "./modal.module.css";
 import mdStyles from "../markdown.module.css";
 
 /**
- * @param {*} type "about" or "pricing"
+ * @param {*} type "about"
  * @returns Panel contents object.
  */
 const SelectContent = (type) => {
   switch (type) {
     case "about":
       return AboutPanelContents;
-    case "pricing":
-      return PricingPanelContents;
     default:
       return ErrorPanelContents;
   }
@@ -28,7 +25,7 @@ const SelectContent = (type) => {
 
 /**
  *
- * @param {*} type "about" or "pricing"
+ * @param {*} type "about"
  * @param {*} focus ID of the menu item to focus on when opened
  */
 export default function ModalHandler({

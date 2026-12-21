@@ -248,3 +248,35 @@
     margin-top: 2rem;
   }
 }
+
+/* ── Mobile: About/CV modal is full-screen ────────────────────── */
+@media (max-width: 48em) {
+  .A_modal_container { align-items: stretch; }
+  .A_modal {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0 !important;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: calc(2rem + env(safe-area-inset-top)) 2rem calc(2.4rem + env(safe-area-inset-bottom));
+  }
+  .A_modal_close_button {
+    position: fixed;
+    top: calc(1rem + env(safe-area-inset-top));
+    right: 1rem;
+    width: 48px;
+    height: 48px;
+    z-index: 2;
+  }
+  .panel_menu_content_container { height: auto; }
+}

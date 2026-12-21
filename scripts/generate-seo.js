@@ -2,7 +2,7 @@
 /**
  * generate-seo.js
  * Runs as "prebuild" before every `npm run build`.
- * Reads PricingPanel.js, builds LocalBusiness + hasOfferCatalog JSON-LD,
+ * Reads src/data/services.js, builds LocalBusiness + hasOfferCatalog JSON-LD,
  * and injects it into public/index.html at <!-- JSON_LD_PLACEHOLDER -->.
  */
 
@@ -10,14 +10,12 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 
-// ─── Load PricingPanel data without ES module toolchain ──────────────────────
+// ─── Load services data without ES module toolchain ──────────────────────
 function loadPricingPanel() {
-  const filePath = path.join(__dirname, "../src/components/panel/PricingPanel.js");
+  const filePath = path.join(__dirname, "../src/data/services.js");
   let src = fs.readFileSync(filePath, "utf8");
-  // Remove all export keywords
-  src = src.replace(/export const PricingData =/g, "const PricingData =");
-  src = src.replace(/export const PricingPanelContents =/g, "const PricingPanelContents =");
-  src += "\n__result__ = PricingPanelContents;";
+  src = src.replace(/export const /g, "const ");
+  src += "\n__result__ = { SERVICES, SERVICE_GROUPS };";
   const sandbox = { __result__: null };
   vm.runInNewContext(src, sandbox);
   return sandbox.__result__;
@@ -48,33 +46,45 @@ const BUSINESS = {
   url: "https://masazai.net",
   telephone: "+37067273695",
   description:
-    "Profesionalus privatus masažas Kaune, Gričiupyje. Klasikinis, anticeliulitinis, " +
-    "limfodrenažinis, nėščiųjų masažas ir kt. Virš 30 metų patirtis. Prieinamos kainos.",
+    "Profesionalus privatus masažas Kaune, Gričiupyje. Vakuuminis masažas Starvac SP2 aparatu, " +
+    "terapinis ir sportinis masažas, chiromasažas, nėščiųjų, segmentinis sprando masažas ir kt. Virš 30 metų patirtis.",
   priceRange: "€–€€",
   facebook: "https://www.facebook.com/Masazuotoja",
   neighbourhood: "Gričiupis",
   city: "Kaunas",
   country: "LT",
+  image: "https://masazai.net/images/starvac-sp2-vakuuminio-masazo-aparatas.jpg",
 };
 
 // ─── Build JSON-LD ────────────────────────────────────────────────────────────
 function buildJsonLd(pricingPanel) {
-  const contents = pricingPanel.contents;
 
-  const offers = Object.entries(contents)
-    .filter(([key]) => key !== "Kainoraštis")
-    .map(([name, markdown]) => ({
+  const groups = {};
+  pricingPanel.SERVICES.forEach((svc) => {
+    const offer = {
       "@type": "Offer",
-      name,
-      description: stripMarkdown(markdown).slice(0, 500),
+      itemOffered: {
+        "@type": "Service",
+        name: svc.name,
+        description: stripMarkdown(svc.description).slice(0, 300),
+      },
+      price: String(svc.price),
       priceCurrency: "EUR",
-      seller: { "@type": "LocalBusiness", name: BUSINESS.name },
-    }));
+    };
+    (groups[svc.group] = groups[svc.group] || []).push(offer);
+  });
+  const offers = Object.entries(groups).map(([name, itemListElement]) => ({
+    "@type": "OfferCatalog",
+    name,
+    itemListElement,
+  }));
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "HealthAndBeautyBusiness",
     name: BUSINESS.name,
+    image: BUSINESS.image,
+    areaServed: "Kaunas",
     url: BUSINESS.url,
     telephone: BUSINESS.telephone,
     description: BUSINESS.description,
@@ -89,7 +99,7 @@ function buildJsonLd(pricingPanel) {
     sameAs: [BUSINESS.facebook],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Masažo paslaugos",
+      name: "Masažo paslaugos ir kainos",
       itemListElement: offers,
     },
   };

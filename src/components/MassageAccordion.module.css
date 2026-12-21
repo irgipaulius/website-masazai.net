@@ -400,3 +400,57 @@
     min-width: 20rem;
   }
 }
+
+@media (max-width: 27em) {
+  .intro_sub, .intro_details { font-size: 1.8rem; }
+  .card_name { font-size: 1.8rem; }
+  .card_cta { font-size: 1.6rem; }
+  .badge { font-size: 1.3rem; }
+}
+
+/* ── Mobile: service modal is full-screen ─────────────────────── */
+@media (max-width: 48em) {
+  .overlay {
+    padding: 0;
+    align-items: stretch;
+    justify-content: stretch;
+    background: #fff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: #fff;
+    animation: fadeIn 160ms ease forwards;
+  }
+  .lightbox_header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #fff;
+    align-items: center;
+    padding: calc(1.2rem + env(safe-area-inset-top)) calc(1.6rem + env(safe-area-inset-right)) 1.2rem calc(2rem + env(safe-area-inset-left));
+  }
+  .lightbox_close {
+    width: 48px;
+    height: 48px;
+    font-size: 30px;
+  }
+  .lightbox_body {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding-bottom: calc(2.4rem + env(safe-area-inset-bottom));
+  }
+}
+
+.lightbox_body { min-height: 0; }

@@ -1,0 +1,41 @@
+.starvac {
+  max-width: 100%;
+  background:
+    radial-gradient(1000px 520px at 85% 0%, rgba(255, 122, 215, 0.12), transparent 60%),
+    linear-gradient(180deg, #f8f9ff 0%, #f5f7ff 100%);
+  padding: 6.4rem 0;
+}
+.container {
+  max-width: 120rem;
+  margin: 0 auto;
+  padding: 0 3.2rem;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 4.8rem;
+  align-items: center;
+}
+.title {
+  font-size: 4.4rem;
+  font-weight: 600;
+  color: rgba(15, 17, 21, 0.9);
+  margin-bottom: 2.4rem;
+  letter-spacing: 0.01em;
+}
+.text { font-size: 1.9rem; line-height: 1.7; color: var(--text-1); }
+.text p { margin-bottom: 1.4rem; }
+.list { margin: 0 0 1.6rem 2.4rem; }
+.list li { margin-bottom: 0.4rem; }
+.note { font-weight: 600; color: var(--hover); }
+.images { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; align-items: end; }
+.images img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-2);
+  box-shadow: 0 16px 42px rgba(204, 71, 164, 0.14);
+}
+@media (max-width: 48em) {
+  .container { grid-template-columns: 1fr; gap: 3.2rem; }
+  .title { font-size: 3.4rem; }
+  .text { font-size: 1.8rem; }
+}
