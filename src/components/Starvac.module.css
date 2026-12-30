@@ -39,3 +39,41 @@
   .title { font-size: 3.4rem; }
   .text { font-size: 1.8rem; }
 }
+
+.safety {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--border-1);
+  color: var(--text-0);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.safetySummary {
+  padding: 14px 0;
+  cursor: pointer;
+  font-weight: 500;
+  list-style: none;
+}
+.safetySummary::-webkit-details-marker { display: none; }
+.safetySummary::before { content: "▸"; display: inline-block; width: 22px; }
+.safety[open] > .safetySummary::before { content: "▾"; }
+.safetySummary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.safetySummary:focus-visible {
+  outline: 2px solid #a8337f;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.safetyContent { padding: 2px 0 4px 22px; }
+.safetyLists {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin: 16px 0;
+}
+.safetyLists h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.safetyLists ul { list-style: disc; padding-left: 22px; }
+.safetyLists li { margin-bottom: 4px; }
+.safety .safetyDisclaimer { color: #333; font-size: 16px; }
+@media (max-width: 48em) {
+  .safetyContent { padding-left: 0; }
+  .safetyLists { grid-template-columns: 1fr; gap: 20px; }
+}

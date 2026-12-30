@@ -43,6 +43,41 @@ export default function Starvac() {
             height="1200"
           />
         </div>
+        <details className={styles.safety}>
+          <summary className={styles.safetySummary}>Indikacijos ir kontraindikacijos vakuuminiam masažui</summary>
+          <div className={styles.safetyContent}>
+            <div className={styles.safetyLists}>
+              <div>
+                <h3>Indikacijos</h3>
+                <ul>
+                  <li>Celiulitas</li>
+                  <li>Sumažėjęs odos stangrumas ir tonusas</li>
+                  <li>Netolygus odos reljefas</li>
+                  <li>Lengvas patinimas ir „sunkių kojų“ jausmas</li>
+                  <li>Raumenų įtampa ir nuovargis</li>
+                  <li>Randai ir sąaugos (tik visiškai sugijus ir suderinus su gydytoju)</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Kontraindikacijos</h3>
+                <ul>
+                  <li>Trombozė ir tromboflebitas</li>
+                  <li>Kraujo krešėjimo sutrikimai ir antikoaguliantų vartojimas</li>
+                  <li>Odos pažeidimai, žaizdos, bėrimai, nudegimai</li>
+                  <li>Odos ir kitos ūmios infekcijos</li>
+                  <li>Karščiavimas ir ūmios ligos</li>
+                  <li>Onkologinės ligos</li>
+                  <li>Nėštumas ir pogimdyminis laikotarpis</li>
+                  <li>Varikozė (ypač pažeistose zonose)</li>
+                  <li>Neseniai atliktos operacijos</li>
+                  <li>Išvaržos ir neaiškios kilmės dariniai zonoje</li>
+                  <li>Širdies stimuliatorius ar kiti elektroniniai implantai (pagal zoną)</li>
+                  <li>Lėtinės būklės (pvz., diabetas, neuropatija, hipotonija) – tik pasitarus su gydytoju</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
   );
